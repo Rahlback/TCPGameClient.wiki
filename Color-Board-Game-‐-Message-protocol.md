@@ -1,1 +1,0 @@
-# Color Board Game - Message protocol
