@@ -1,4 +1,5 @@
 # Technical details
+This chapter describes the client server handshake when connecting to the server
 
 ## Server message prelude
 
