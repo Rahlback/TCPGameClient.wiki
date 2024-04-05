@@ -3,3 +3,5 @@ Write something here about the game itself
 
 
 ## Message protocol
+This diagram shows when the different messages are sent between the client and the game server.
+[<img src="www.plantuml.com/plantuml/png/dO_DYi8m58NtUOfBPpqlqCNGJYVCnjZIHZSY9PAB1DAavAUWJs-qK3SLnEsvtySvj_11k107JJfq4phu_e5AApGXX_-IqRxZPSjNZYbHGgihIlYrmac_mZHQN58oMg-2iWQa2E8rPk9mGhTMHVckwQkQDHlAqoAw_UjPlQSTcOaxErivC3kX9-JiR1oXnH55W6Y2qf0ztabQctq-zOrkD98ivk7BeJm-_MK3AH8N1tq3">](www.plantuml.com/plantuml/png/dO_DYi8m58NtUOfBPpqlqCNGJYVCnjZIHZSY9PAB1DAavAUWJs-qK3SLnEsvtySvj_11k107JJfq4phu_e5AApGXX_-IqRxZPSjNZYbHGgihIlYrmac_mZHQN58oMg-2iWQa2E8rPk9mGhTMHVckwQkQDHlAqoAw_UjPlQSTcOaxErivC3kX9-JiR1oXnH55W6Y2qf0ztabQctq-zOrkD98ivk7BeJm-_MK3AH8N1tq3)
