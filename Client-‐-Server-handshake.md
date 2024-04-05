@@ -25,7 +25,7 @@ This diagram describes the initial handshake process between the server and the 
 
 All messages must follow these specific formats.
 
-## TCP Connect
+### TCP Connect
 
 This is a regular TCP connection.
 
@@ -35,7 +35,7 @@ In python, this could be implemented like this.
 socket.create_connection((server_ip, server_port), time_out_seconds)
 ```
 
-## Register Client
+### Register Client
 
 This message has to contain the following information:
 
@@ -57,7 +57,7 @@ big_endian = "1"
 "REGISTER:user_id={user_id},name={name},big_endian={big_endian}"
 ```
 
-## Confirm client
+### Confirm client
 
 The server will respond with one of two different messages:
 
