@@ -27,6 +27,11 @@ self.get_valid_moves() -> Returns a list with each legal move (moves that will n
 
 self.translate_move_list_to_char(move) -> Returns a character that corresponds to a directional movement. 
                                           Example: [-1, 0] -> "L"
+
+self.map -> Returns the board as a list. [ ['#', 1, 1, 0, 0, 3, 3], .... ] # = wall, 0 = white tile, any other number = bot painted tile 
+self.player_number -> Returns your player number
+self.positions -> Returns all player positions, including yours as a dictionary. {player_number: [x, y], ....}
+
 ```
 
 ## Message protocol
