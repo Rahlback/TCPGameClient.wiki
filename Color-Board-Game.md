@@ -36,6 +36,9 @@ self.positions -> Returns all player positions, including yours as a dictionary.
 
 ## Message protocol
 This diagram shows when the different messages are sent between the client and the game server.
+Before "GAME_STARTING", the server will send a welcome message. 
+
+Please note that there is a Heartbeat message sent to clients periodically which needs to be dealt with. The Heartbeat message is meant to keep the client connection alive.
 
 [<img src="http://www.plantuml.com/plantuml/png/dP3DQeGm58NtUOgBNVS5N1Ij3L9eL3JjfXH9oMK8n4Jo8ymy_MH6S3OE3BCz-JxEoIry42x4IPC1tO8ENj-WqWfDoA4k6Hq7NlRyiwbttbEYX5OdbF1kXPD-X-cqEAPajbu5PGr84SHzpCJf7zrU5UNVtLYrhFkYF8sYpSV8sXywa9MuiAkL0xCBUa8EpiOPUfnH18WcA0tPzKT9wxFdfpxGZKQIpVnzSIZ_RlwsWHI9IvS_0m00">](http://www.plantuml.com/plantuml/png/dP3DQeGm58NtUOgBNVS5N1Ij3L9eL3JjfXH9oMK8n4Jo8ymy_MH6S3OE3BCz-JxEoIry42x4IPC1tO8ENj-WqWfDoA4k6Hq7NlRyiwbttbEYX5OdbF1kXPD-X-cqEAPajbu5PGr84SHzpCJf7zrU5UNVtLYrhFkYF8sYpSV8sXywa9MuiAkL0xCBUa8EpiOPUfnH18WcA0tPzKT9wxFdfpxGZKQIpVnzSIZ_RlwsWHI9IvS_0m00)
 
@@ -155,3 +158,13 @@ A single move can be either of "D", "U", "L" or "R".
 
 ### GAME_OVER
 This message means that the game is now over, and the client can disconnect.
+
+### Example of complete flow
+```
+# Opening message
+Server -> Client: "GAME_STARTING"
+
+# Serialized boards
+Server -> Client: [0, 0, 0, 14, 0, 0, 0, 1, 0, 8, 0, 6, 66, 0, 0, 0, 0, 66]
+
+```
