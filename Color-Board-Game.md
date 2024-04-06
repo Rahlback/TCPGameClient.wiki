@@ -177,7 +177,7 @@ Server -> Client:        [0, 0, 0, 1,  2]
 # SETUP_COMPLETE_SEND_MOVES
 Server -> Client: "SETUP_COMPLETE_SEND_MOVES"
 
-                  If more than one board: 4 Board = "RLUD". Each single move can be one of ["L", "R", "U", "D"]
+               If more than one board: 4 Board = "RLUD". Each single move can be one of ["L", "R", "U", "D"]
 Client -> Server: "R"
 
 
@@ -189,7 +189,7 @@ Server -> Client:        [0, 0, 0, 12,    1,  0,  0,    2,  1, 5,     3,   7,  0
 # SEND_MOVES
 Server -> Client: "SEND_MOVES"
 
-                  If more than one board: 4 Board = "RLUD". Each single move can be one of ["L", "R", "U", "D"]
+               If more than one board: 4 Board = "RLUD". Each single move can be one of ["L", "R", "U", "D"]
 Client -> Server: "R"
 
 ### END REPEATED SECTION ###
