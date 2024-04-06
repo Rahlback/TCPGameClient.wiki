@@ -1,6 +1,13 @@
 # Introduction
-Write something here about the game itself
+Welcome to the Color Board Game (Name WIP).
 
+In this game you will write a bot that is playing coloring game. Each participating bot will try to cover a board in its own color, whilst competing against other bots that are trying to color the board in their own colors.
+
+These three images are examples of how a game board might look like. The only tiles a bot cannot walk onto is a black tile. It is also not possible to walk onto the same tile as another player.
+
+![3](https://github.com/Rahlback/TCPGameClient/assets/14808903/c43179fc-2082-465a-94e1-8a73e94e81ef) 
+![5](https://github.com/Rahlback/TCPGameClient/assets/14808903/d27bee4e-e7ed-481f-9c8a-48f4405ebd9c) 
+![0](https://github.com/Rahlback/TCPGameClient/assets/14808903/eabc3307-b9bf-4d79-88b6-b6acd1443f9e)
 
 ## Message protocol
 This diagram shows when the different messages are sent between the client and the game server.
@@ -10,6 +17,8 @@ This diagram shows when the different messages are sent between the client and t
 ## Message descriptions
 All messages from the server contain a 4 byte long prelude. Please see the "Client - Server Handshake" for more information.
 The client should not add a 4 byte prelude when sending messages to the server.
+
+If a message is a string, it will be formatted as ASCII characters. The server expects all strings to be sent to the server as ASCII strings as well.
 
 ### GAME_STARTING
 This message is sent when the server has enough players to start playing a group.
@@ -99,8 +108,22 @@ Player number data block:
 ]
 ```
 
+### SETUP_COMPLETE_SEND_MOVES
+This message lets the client know that the setup is now complete, and that the client should send their first move.
+```
+"SETUP_COMPLETE_SEND_MOVES"
+```
 
+### Moves
+This message is the only message sent from the client to the server after the initial handshake.
 
+The message is an ASCII formatted string and has to contain a character for each board the client is included in.
+
+A single move can be either of "D", "U", "L" or "R".
+D = Down  [x=0,  y=1]
+U = Up    [x=0,  y=-1]
+L = Left  [x=-1, y=0]
+R = Right [x=1,  y=0]
 
 
 
