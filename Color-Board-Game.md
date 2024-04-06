@@ -181,13 +181,22 @@ Server -> Client: "SETUP_COMPLETE_SEND_MOVES"
 Client -> Server: "R"
 
 
+### REPEAT THIS SECTION UNTIL MESSAGE "GAME_OVER" ###
+
 # Player position data. Same as previous, but with updated X and Y values. (Here I only updated player 2)
 Server -> Client:        [0, 0, 0, 12,    1,  0,  0,    2,  1, 5,     3,   7,  0,    4,   7,  5]
 
-### REPEAT THIS SECTION UNTIL MESSAGE "GAME_OVER" ###
 # SEND_MOVES
 Server -> Client: "SEND_MOVES"
 
                   If more than one board: 4 Board = "RLUD". Each single move can be one of ["L", "R", "U", "D"]
 Client -> Server: "R"
+
+### END REPEATED SECTION ###
+
+# Game over message
+Server -> Client: "GAME_OVER"
+
+# The game is now over. No more communication will be sent from the server. In the future, the server might restart the game which would restart the entire process
+
 ```
