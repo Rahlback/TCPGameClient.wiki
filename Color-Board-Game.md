@@ -9,7 +9,7 @@ This diagram shows when the different messages are sent between the client and t
 
 ## Message descriptions
 All messages from the server contain a 4 byte long prelude. Please see the "Client - Server Handshake" for more information.
-The client should not add a 4 byte prelude.
+The client should not add a 4 byte prelude when sending messages to the server.
 
 ### GAME_STARTING
 A simple string
@@ -18,4 +18,7 @@ A simple string
 ```
 
 ### Serialized Boards
-This one requires a bit of explaining. Hopefully I can get it fully explained later...
+All boards will be sent in a single message and consists of a header and a payload.
+The header is a 4 byte unsigned integer specifying the number of boards contained in the payload.
+
+
