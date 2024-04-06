@@ -160,11 +160,34 @@ A single move can be either of "D", "U", "L" or "R".
 This message means that the game is now over, and the client can disconnect.
 
 ### Example of complete flow
+This example contains all data sent between the client and server, including preludes from the server.
 ```
 # Opening message
 Server -> Client: "GAME_STARTING"
 
-# Serialized boards
-Server -> Client: [0, 0, 0, 14, 0, 0, 0, 1, 0, 8, 0, 6, 66, 0, 0, 0, 0, 66]
+# Serialized boards       Prelude          N Boards      Width   Height   Row data
+Server -> Client:        [0, 0, 0, 14,     0, 0, 0, 1,   0, 8,   0, 6,    66, 0, 0, 0, 0, 66]
 
+# Player position data   Prelude          P1  X1  Y1    P2  X2 Y2     P3   X3  Y3    P4   X4  Y4
+Server -> Client:        [0, 0, 0, 12,    1,  0,  0,    2,  0, 5,     3,   7,  0,    4,   7,  5]
+
+# Player number          Prelude       Player number (Can be 1, 2, 3 or 4)
+Server -> Client:        [0, 0, 0, 1,  2]
+
+# SETUP_COMPLETE_SEND_MOVES
+Server -> Client: "SETUP_COMPLETE_SEND_MOVES"
+
+                  If more than one board: 4 Board = "RLUD". Each single move can be one of ["L", "R", "U", "D"]
+Client -> Server: "R"
+
+
+# Player position data. Same as previous, but with updated X and Y values. (Here I only updated player 2)
+Server -> Client:        [0, 0, 0, 12,    1,  0,  0,    2,  1, 5,     3,   7,  0,    4,   7,  5]
+
+### REPEAT THIS SECTION UNTIL MESSAGE "GAME_OVER" ###
+# SEND_MOVES
+Server -> Client: "SEND_MOVES"
+
+                  If more than one board: 4 Board = "RLUD". Each single move can be one of ["L", "R", "U", "D"]
+Client -> Server: "R"
 ```
