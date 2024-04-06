@@ -145,11 +145,11 @@ This message is the only message sent from the client to the server after the in
 The message is an ASCII formatted string and has to contain a character for each board the client is included in.
 
 A single move can be either of "D", "U", "L" or "R".
-D = Down  [x=0,  y=1]
-U = Up    [x=0,  y=-1]
-L = Left  [x=-1, y=0]
-R = Right [x=1,  y=0]
 
-
-
+| Move | Directional translation |
+| - | - |
+| D = Down  | x=0,  y=1 |
+| U = Up    | x=0,  y=-1 |
+| L = Left  | x=-1, y=0 |
+| R = Right | x=1,  y=0 |
 
