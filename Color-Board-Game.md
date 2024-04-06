@@ -88,6 +88,16 @@ Single block
 ]
 ```
 
+### Player number
+The player numbers are only sent to the client with that specific number. 
+Consists of a single byte.
+```
+Player number data block:
+
+[
+   1 byte: Player number
+]
+```
 
 
 
