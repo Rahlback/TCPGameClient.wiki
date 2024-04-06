@@ -12,7 +12,9 @@ All messages from the server contain a 4 byte long prelude. Please see the "Clie
 The client should not add a 4 byte prelude when sending messages to the server.
 
 ### GAME_STARTING
-A simple string
+This message is sent when the server has enough players to start playing a group.
+No action required from client. This message lets the client know that the server will start sending game board information.
+
 ```
 "GAME_STARTING"
 ```
@@ -20,5 +22,41 @@ A simple string
 ### Serialized Boards
 All boards will be sent in a single message and consists of a header and a payload.
 The header is a 4 byte unsigned integer specifying the number of boards contained in the payload.
+
+```
+Header examples:
+[0, 1, 2, 3]    -> 0x00010203
+[15, 255, 0, 0] -> 0x0fff0000
+```
+
+The payload contains one or more blocks of data. Each block of data correspond to a single game board. Each block of data has a header of 4 bytes which describe the next upcoming singular board data block.
+
+The game board represents a row in the game board as a series of 0's and 1's. This means that the width directly correlates to how many bits are needed for a single row in the game board.
+
+If the width is 15 tiles, the number of bits required is also 15. The number of bytes sent from the server will then be 2 in order to cover all the required bits. In this example, the leftmost bit will not be used: `Width=15 -> 0b Z101 1011 0111 0011`. A wall is represented as a '1' and empty space is '0'.
+
+```
+Single board data block:
+
+[
+   2 bytes: Width of the board, bits required per row. 
+   2 bytes: Height of the board, the number of rows in the board
+   [
+      required_number_of_bytes: First  row
+      required_number_of_bytes: Second row
+      required_number_of_bytes: Third  row
+      required_number_of_bytes: Fourth row
+      ...
+      required_number_of_bytes: Last   row
+   ]
+]
+```
+
+
+
+
+
+
+
 
 
