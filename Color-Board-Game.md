@@ -9,6 +9,26 @@ These three images are examples of how a game board might look like. The only ti
 ![5](https://github.com/Rahlback/TCPGameClient/assets/14808903/d27bee4e-e7ed-481f-9c8a-48f4405ebd9c) 
 ![0](https://github.com/Rahlback/TCPGameClient/assets/14808903/eabc3307-b9bf-4d79-88b6-b6acd1443f9e)
 
+Please note that the upper left corner is position (0, 0), and the bottom right corner is position (x, y).
+
+Every turn the bot will go in one of these directions: Up, Down, Left or Right.
+Should the bot send an illegal move, that move will be stuck for that turn.
+
+Each bot will play multiple boards at the same time. Each board is abstracted away by the code. The bot only needs to implement an algorithm to calculate the next move for a specific board using the client API, or by reading the board data directly.
+
+## Client API
+```
+Python: Use color_board_bot.py / calculate_next_move()
+
+self.has_moved() -> True / False
+self.get_valid_moves() -> Returns a list with each legal move (moves that will not enter a wall). 
+                          Only returns the direction which the bot can move. X = -1, 0 or 1, and Y = -1, 0, or 1
+                          [[x,y],[x,y],[x,y]]
+
+self.translate_move_list_to_char(move) -> Returns a character that corresponds to a directional movement. 
+                                          Example: [-1, 0] -> "L"
+```
+
 ## Message protocol
 This diagram shows when the different messages are sent between the client and the game server.
 
