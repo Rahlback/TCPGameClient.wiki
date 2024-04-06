@@ -197,6 +197,7 @@ Client -> Server: "R"
 # Game over message
 Server -> Client: "GAME_OVER"
 
-# The game is now over. No more communication will be sent from the server. In the future, the server might restart the game which would restart the entire process
+# The game is now over. No more communication will be sent from the server. 
+# In the future, the server might restart the game which would restart the entire process
 
 ```
