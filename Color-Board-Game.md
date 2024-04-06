@@ -36,8 +36,9 @@ The game board represents a row in the game board as a series of 0's and 1's. Th
 If the width is 15 tiles, the number of bits required is also 15. The number of bytes sent from the server will then be 2 in order to cover all the required bits. In this example, the leftmost bit will not be used: `Width=15 -> 0b Z101 1011 0111 0011`. A wall is represented as a '1' and empty space is '0'.
 
 ```
-Single board data block:
+Board data blocks:
 
+This type of block is repeated for each board in the payload.
 [
    2 bytes: Width of the board, bits required per row. 
    2 bytes: Height of the board, the number of rows in the board
