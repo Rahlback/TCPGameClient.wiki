@@ -153,3 +153,5 @@ A single move can be either of "D", "U", "L" or "R".
 | L = Left  | x=-1, y=0 |
 | R = Right | x=1,  y=0 |
 
+### GAME_OVER
+This message means that the game is now over, and the client can disconnect.
