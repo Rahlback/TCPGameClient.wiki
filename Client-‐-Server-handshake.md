@@ -55,7 +55,7 @@ name = "Robo-Snake"
 big_endian = "1"
 
 # The string will look like this
-"REGISTER:user_id={user_id},name={name},big_endian={big_endian}"
+"REGISTER:user_id=200,name=Robo-Snake,big_endian=1"
 ```
 
 ### Confirm client
