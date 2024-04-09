@@ -12,7 +12,7 @@ These three images are examples of how a game board might look like. The only ti
 Please note that the upper left corner is position (0, 0), and the bottom right corner is position (x, y).
 
 Every turn the bot will go in one of these directions: Up, Down, Left or Right.
-Should the bot send an illegal move, that move will be stuck for that turn.
+Should the bot send an illegal move, the bot will be stuck for that turn.
 
 Each bot will play multiple boards at the same time. Each board is abstracted away by the code. The bot only needs to implement an algorithm to calculate the next move for a specific board using the client API, or by reading the board data directly.
 
