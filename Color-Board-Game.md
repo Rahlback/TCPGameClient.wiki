@@ -38,9 +38,11 @@ self.positions -> Returns all player positions, including yours as a dictionary.
 This diagram shows when the different messages are sent between the client and the game server.
 Before "GAME_STARTING", the server will send a welcome message. 
 
-Please note that there is a Heartbeat message sent to clients periodically which needs to be dealt with. The Heartbeat message is meant to keep the client connection alive.
+Please note that there is a Heartbeat message sent to clients periodically which needs to be dealt with. The Heartbeat message is meant to keep the client connection alive. This Heartbeat message can be sent at any time from the server, and does not expect any response from the client.
 
 [<img src="http://www.plantuml.com/plantuml/png/dP3DQeGm58NtUOgBNVS5N1Ij3L9eL3JjfXH9oMK8n4Jo8ymy_MH6S3OE3BCz-JxEoIry42x4IPC1tO8ENj-WqWfDoA4k6Hq7NlRyiwbttbEYX5OdbF1kXPD-X-cqEAPajbu5PGr84SHzpCJf7zrU5UNVtLYrhFkYF8sYpSV8sXywa9MuiAkL0xCBUa8EpiOPUfnH18WcA0tPzKT9wxFdfpxGZKQIpVnzSIZ_RlwsWHI9IvS_0m00">](http://www.plantuml.com/plantuml/png/dP3DQeGm58NtUOgBNVS5N1Ij3L9eL3JjfXH9oMK8n4Jo8ymy_MH6S3OE3BCz-JxEoIry42x4IPC1tO8ENj-WqWfDoA4k6Hq7NlRyiwbttbEYX5OdbF1kXPD-X-cqEAPajbu5PGr84SHzpCJf7zrU5UNVtLYrhFkYF8sYpSV8sXywa9MuiAkL0xCBUa8EpiOPUfnH18WcA0tPzKT9wxFdfpxGZKQIpVnzSIZ_RlwsWHI9IvS_0m00)
+
+$\color{red}\textsf{In the future, the "SEND\\_MOVES" message will not be sent. It will be expected that the clients send their moves directly after receiving the position data}$
 
 ## Message descriptions
 All messages from the server contain a 4 byte long prelude. Please see the "Client - Server Handshake" for more information.
