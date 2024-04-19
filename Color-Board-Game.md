@@ -1,5 +1,5 @@
 # Introduction
-Welcome to the Color Board Game ($\color{blue}Name WIP$).
+Welcome to the Color Board Game (Name WIP).
 
 In this game you will write a bot that is playing coloring game. Each participating bot will try to cover a board in its own color, whilst competing against other bots that are trying to color the board in their own colors.
 
