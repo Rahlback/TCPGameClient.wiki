@@ -42,8 +42,6 @@ Please note that there is a Heartbeat message sent to clients periodically which
 
 [<img src="http://www.plantuml.com/plantuml/png/ZP3DIi0m48JlUOgbdds17gIrXYAOjZJHYqY8P950cfJy5FJfZHRgfGMliz_Cx6uJamefBvPm31i6kBs3pXfqgOQ-PLHoqSxYSUXFvaKnofelr73lLT3nX9ci-YpAwgD9nZlGAgbhpENb7SDP5HNFa-n6DZrHGIMdmuDaumlbP2T-sDrL0_CRHa8-WiyhpBYYIf1TCXQgtukARQx-k-fLF3fDZepNcu3wxI_fg25DuSfplm40">](http://www.plantuml.com/plantuml/png/ZP3DIi0m48JlUOgbdds17gIrXYAOjZJHYqY8P950cfJy5FJfZHRgfGMliz_Cx6uJamefBvPm31i6kBs3pXfqgOQ-PLHoqSxYSUXFvaKnofelr73lLT3nX9ci-YpAwgD9nZlGAgbhpENb7SDP5HNFa-n6DZrHGIMdmuDaumlbP2T-sDrL0_CRHa8-WiyhpBYYIf1TCXQgtukARQx-k-fLF3fDZepNcu3wxI_fg25DuSfplm40)
 
-$\color{red}\textsf{In the future, the "SEND\\_MOVES" message will not be sent. It will be expected that the clients send their moves directly after receiving the position data}$
-
 ## Message descriptions
 All messages from the server contain a 4 byte long prelude. Please see the "Client - Server Handshake" for more information.
 The client should not add a 4 byte prelude when sending messages to the server.
