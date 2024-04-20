@@ -40,7 +40,7 @@ Before "GAME_STARTING", the server will send a welcome message.
 
 Please note that there is a Heartbeat message sent to clients periodically which needs to be dealt with. The Heartbeat message is meant to keep the client connection alive. This Heartbeat message can be sent at any time from the server, and does not expect any response from the client.
 
-[<img src="http://www.plantuml.com/plantuml/png/dP3DQeGm58NtUOgBNVS5N1Ij3L9eL3JjfXH9oMK8n4Jo8ymy_MH6S3OE3BCz-JxEoIry42x4IPC1tO8ENj-WqWfDoA4k6Hq7NlRyiwbttbEYX5OdbF1kXPD-X-cqEAPajbu5PGr84SHzpCJf7zrU5UNVtLYrhFkYF8sYpSV8sXywa9MuiAkL0xCBUa8EpiOPUfnH18WcA0tPzKT9wxFdfpxGZKQIpVnzSIZ_RlwsWHI9IvS_0m00">](http://www.plantuml.com/plantuml/png/dP3DQeGm58NtUOgBNVS5N1Ij3L9eL3JjfXH9oMK8n4Jo8ymy_MH6S3OE3BCz-JxEoIry42x4IPC1tO8ENj-WqWfDoA4k6Hq7NlRyiwbttbEYX5OdbF1kXPD-X-cqEAPajbu5PGr84SHzpCJf7zrU5UNVtLYrhFkYF8sYpSV8sXywa9MuiAkL0xCBUa8EpiOPUfnH18WcA0tPzKT9wxFdfpxGZKQIpVnzSIZ_RlwsWHI9IvS_0m00)
+[<img src="http://www.plantuml.com/plantuml/png/ZP3DIi0m48JlUOgbdds17gIrXYAOjZJHYqY8P950cfJy5FJfZHRgfGMliz_Cx6uJamefBvPm31i6kBs3pXfqgOQ-PLHoqSxYSUXFvaKnofelr73lLT3nX9ci-YpAwgD9nZlGAgbhpENb7SDP5HNFa-n6DZrHGIMdmuDaumlbP2T-sDrL0_CRHa8-WiyhpBYYIf1TCXQgtukARQx-k-fLF3fDZepNcu3wxI_fg25DuSfplm40">](http://www.plantuml.com/plantuml/png/ZP3DIi0m48JlUOgbdds17gIrXYAOjZJHYqY8P950cfJy5FJfZHRgfGMliz_Cx6uJamefBvPm31i6kBs3pXfqgOQ-PLHoqSxYSUXFvaKnofelr73lLT3nX9ci-YpAwgD9nZlGAgbhpENb7SDP5HNFa-n6DZrHGIMdmuDaumlbP2T-sDrL0_CRHa8-WiyhpBYYIf1TCXQgtukARQx-k-fLF3fDZepNcu3wxI_fg25DuSfplm40)
 
 $\color{red}\textsf{In the future, the "SEND\\_MOVES" message will not be sent. It will be expected that the clients send their moves directly after receiving the position data}$
 
@@ -187,9 +187,6 @@ Client -> Server: "R"
 
 # Player position data. Same as previous, but with updated X and Y values. (Here I only updated player 2)
 Server -> Client:        [0, 0, 0, 12,    1,  0,  0,    2,  1, 5,     3,   7,  0,    4,   7,  5]
-
-# SEND_MOVES
-Server -> Client: "SEND_MOVES"
 
                If more than one board: 4 Board = "RLUD". Each single move can be one of ["L", "R", "U", "D"]
 Client -> Server: "R"
