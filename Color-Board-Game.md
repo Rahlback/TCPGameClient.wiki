@@ -49,8 +49,8 @@ The client should not add a 4 byte prelude when sending messages to the server.
 If a message is a string, it will be formatted as ASCII characters. The server expects all strings to be sent to the server as ASCII strings as well.
 
 ### GAME_STARTING
-This message is sent when the server has enough players to start playing a group.
-No action required from client. This message lets the client know that the server will start sending game board information.
+This message is sent when the server has enough players to start playing a group. This message lets the client know that the server will start sending game board information. The server will soon send the three game setup messages: "Serialized Boards", "Player position data" and "Player number".
+A fourth message, "SETUP_COMPLETE_SEND_MOVES", will be sent to indicate that the game is setup and the player should respond with their first move.
 
 ```
 "GAME_STARTING"
