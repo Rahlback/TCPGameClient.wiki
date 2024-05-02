@@ -1,7 +1,7 @@
 # Introduction
 Welcome to the Color Board Game (Name WIP).
 
-In this game you will write a bot that is playing coloring game. Each participating bot will try to cover a board in its own color and competing against other bots that are trying to color the board in their own colors.
+In this game you will write a bot that is playing coloring game. Each participating bot will try to cover a board in its own color, competing against other bots that are trying to color the board in their own colors.
 
 These three images are examples of how a game board might look like. The only tiles a bot cannot walk onto is a black tile. It is also not possible to walk onto the same tile as another player.
 
