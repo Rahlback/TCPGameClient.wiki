@@ -40,7 +40,7 @@ Before "GAME_STARTING", the server will send a welcome message.
 
 Please note that there is a Heartbeat message sent to clients periodically which needs to be dealt with. The Heartbeat message is meant to keep the client connection alive. This Heartbeat message can be sent at any time from the server, and does not expect any response from the client.
 
-[<img src="http://www.plantuml.com/plantuml/png/ZP3DIi0m48JlUOgbdds17gIrXYAOjZJHYqY8P950cfJy5FJfZHRgfGMliz_Cx6uJamefBvPm31i6kBs3pXfqgOQ-PLHoqSxYSUXFvaKnofelr73lLT3nX9ci-YpAwgD9nZlGAgbhpENb7SDP5HNFa-n6DZrHGIMdmuDaumlbP2T-sDrL0_CRHa8-WiyhpBYYIf1TCXQgtukARQx-k-fLF3fDZepNcu3wxI_fg25DuSfplm40">](http://www.plantuml.com/plantuml/png/ZP3DIi0m48JlUOgbdds17gIrXYAOjZJHYqY8P950cfJy5FJfZHRgfGMliz_Cx6uJamefBvPm31i6kBs3pXfqgOQ-PLHoqSxYSUXFvaKnofelr73lLT3nX9ci-YpAwgD9nZlGAgbhpENb7SDP5HNFa-n6DZrHGIMdmuDaumlbP2T-sDrL0_CRHa8-WiyhpBYYIf1TCXQgtukARQx-k-fLF3fDZepNcu3wxI_fg25DuSfplm40)
+[<img src="http://www.plantuml.com/plantuml/png/ZP51IyD048Nl-ok6UBL_80TfhR48fWr9z28IrkxOBcnsmioaeB_UfO6Aa8AtPVQRzzxmbgAMTUo3QP1FoB2uWtNm63M7pQeikgPTrUtJTZFpdoRU1l-D3kx9ifCPfWhsAqq64g-U8ZYhzZeMn_u3USwgQ5-gRhqhg-UYJQ6AxKDNxbwBnam4B18yhULGqWd5c0FJE42D0rg5CQeFa9rFIdjrzj-iL_KnEdCHURjXTE-_KXSVSuoa27RF99B38rCFUlIIN7pKs_H669YKzXI0yTo6mEU48MH_EiYWHn5xGBDCxgcq7m00">](http://www.plantuml.com/plantuml/png/ZP51IyD048Nl-ok6UBL_80TfhR48fWr9z28IrkxOBcnsmioaeB_UfO6Aa8AtPVQRzzxmbgAMTUo3QP1FoB2uWtNm63M7pQeikgPTrUtJTZFpdoRU1l-D3kx9ifCPfWhsAqq64g-U8ZYhzZeMn_u3USwgQ5-gRhqhg-UYJQ6AxKDNxbwBnam4B18yhULGqWd5c0FJE42D0rg5CQeFa9rFIdjrzj-iL_KnEdCHURjXTE-_KXSVSuoa27RF99B38rCFUlIIN7pKs_H669YKzXI0yTo6mEU48MH_EiYWHn5xGBDCxgcq7m00)
 
 ## Message descriptions
 All messages from the server contain a 4 byte long prelude. Please see the "Client - Server Handshake" for more information.
@@ -157,7 +157,9 @@ A single move can be either of "D", "U", "L" or "R".
 | R = Right | x=1,  y=0 |
 
 ### GAME_OVER
-This message means that the game is now over, and the client can disconnect.
+This message means that the game is now over, and a new game will start shortly. The connection between client and server will remain. The client is expected to wait until they get the "GAME_STARTING" message and the whole setup procedure is repeated (with new boards and opponents).
+
+This message will also be sent to all remaining players of a game if a player disconnects. 
 
 ### Example of complete flow
 This example contains all data sent between the client and server, including preludes from the server.
@@ -194,7 +196,6 @@ Client -> Server: "R"
 # Game over message
 Server -> Client: "GAME_OVER"
 
-# The game is now over. No more communication will be sent from the server. 
-# In the future, the server might restart the game which would restart the entire process
+# The game is now over. The server will reset the board states and then start a new game by repeating the entire procedure again
 
 ```
