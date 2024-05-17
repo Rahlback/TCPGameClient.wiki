@@ -46,7 +46,7 @@ This message has to contain the following information:
 - User name
     - The name of the user. Accepts digits, dashes (-) and characters
 - Big endian
-    - What format the client wants their binary data in
+    - What format the client wants their binary data in. 
     Can be “1” or “0”
 
 ```python
